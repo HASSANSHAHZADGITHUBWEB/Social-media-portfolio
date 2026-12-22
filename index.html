@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Hassan Shahzad | Digital Marketing & Campaign Analytics Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #061124;
+      --navy-900: #0A192F;
+      --navy-800: #112240;
+      --navy-700: #1D3557;
+      --blue-700: #1D4ED8;
+      --blue-600: #2563EB;
+      --blue-500: #3B82F6;
+      --blue-100: #DBEAFE;
+      --blue-50: #EFF6FF;
+      --white: #FFFFFF;
+      --surface: #F8FAFC;
+      --border: #E2E8F0;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--surface);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Responsive Sticky Header */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 25, 47, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--white);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 700;
+      font-size: clamp(0.92rem, 2vw, 1.02rem);
+      letter-spacing: -0.01em;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--white);
+    }
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+    nav.desktop-nav a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    nav.desktop-nav a:hover { color: var(--white); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: var(--blue-600);
+      color: var(--white) !important;
+      border: 1px solid var(--blue-500);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .btn-primary:hover { background: var(--blue-700); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.16); }
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: var(--white);
+      color: var(--navy-900);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-light:hover { border-color: var(--blue-600); color: var(--blue-700); }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: var(--white);
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 58%, var(--navy-700) 100%);
+      color: var(--white);
+      padding: clamp(2.5rem, 6vw, 4.25rem) 1.25rem;
+      border-bottom: 4px solid var(--blue-600);
+    }
+    .container { max-width: 1200px; margin: 0 auto; width: 100%; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 2rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #BFDBFE;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.95rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: #60A5FA; }
+    .hero p.lead {
+      color: #CBD5E1;
+      font-size: clamp(0.96rem, 1.8vw, 1.06rem);
+      max-width: 62ch;
+      margin-bottom: 1.4rem;
+    }
+    .role-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.6rem;
+    }
+    .role-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      padding: 0.32rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    .hero-card {
+      background: rgba(17, 34, 64, 0.92);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.35);
+    }
+    .hero-card-thumb {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14);
+      margin-bottom: 0.9rem;
+      background: var(--navy-950);
+    }
+    .hero-card-thumb img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+    }
+
+    /* Sections */
+    section.band { padding: clamp(2.5rem, 5vw, 3.75rem) 1.25rem; }
+    section.band-white { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 1.85rem; max-width: 760px; }
+    .sec-kicker {
+      color: var(--blue-600);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+      color: var(--navy-900);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+    .sec-head p { color: var(--text-muted); font-size: 0.96rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      box-shadow: 0 1px 3px rgba(10, 25, 47, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(10, 25, 47, 0.08);
+      border-color: #BFDBFE;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+    .pill-blue {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid var(--blue-100);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .badge-screenshot {
+      background: #EEF2FF;
+      color: #1E3A8A;
+      border: 1px solid #C7D2FE;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+    .card h3 { font-size: 1.08rem; color: var(--navy-900); font-weight: 700; margin-bottom: 0.45rem; }
+    .card p { color: var(--text-muted); font-size: 0.91rem; }
+
+    /* Screenshot Evidence Cards */
+    .evidence-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(10, 25, 47, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .evidence-media {
+      background: #0F172A;
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+    .evidence-media img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      border-radius: 6px;
+      cursor: zoom-in;
+    }
+    .evidence-body {
+      padding: 1.15rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .evidence-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .evidence-meta strong { color: var(--navy-900); }
+
+    /* Lightbox Modal for full-size image inspection */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 17, 36, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 960px;
+      width: 100%;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .lightbox-img-wrap {
+      max-height: 75vh;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      background: #0F172A;
+      border-radius: 8px;
+      padding: 0.5rem;
+    }
+    .lightbox-img-wrap img {
+      max-height: 72vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* Case Study Expandable Panel */
+    .case-detail-panel {
+      margin-top: 1.5rem;
+      background: var(--blue-50);
+      border: 1px solid #93C5FD;
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: none;
+    }
+    .case-detail-panel.active { display: block; }
+    .case-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .case-box { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+    .case-box h4 { font-size: 0.82rem; color: var(--navy-900); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+
+    /* Contact Form */
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--navy-900); }
+    .field.full { grid-column: 1 / -1; }
+    select, input, textarea {
+      font-family: inherit;
+      font-size: 0.9rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 0.55rem 0.72rem;
+      background: var(--white);
+      color: var(--text-main);
+      width: 100%;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.25);
+      border-color: var(--blue-600);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--navy-950);
+      color: #94A3B8;
+      padding: 2.25rem 1.25rem;
+      font-size: 0.86rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .footer-inner strong { color: var(--white); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-3, .grid-4, .case-detail-grid { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      nav.desktop-nav { display: none; }
+      nav.desktop-nav.open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        background: var(--navy-900);
+        padding: 1rem 1.25rem 1.25rem;
+        border-bottom: 1px solid rgba(255,255,255,0.14);
+        gap: 0.85rem;
+      }
+      .menu-toggle { display: inline-block; }
+    }
+    @media (max-width: 560px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions a { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-mark" href="#top">
+        <span class="brand-badge">MHS</span>
+        <span>Muhammad Hassan Shahzad</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <nav class="desktop-nav" id="mainNav">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#google-ads-pictures">Google Ads</a>
+        <a href="#meta-ads-pictures">Meta Ads</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact" class="btn-primary">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Personal Digital Marketing Portfolio • Visual Screenshot Showcase</div>
+        <h1>Paid Media, Social &amp; <span>Campaign Portfolio</span></h1>
+        <p class="lead">
+          I am <strong>Muhammad Hassan Shahzad</strong> — positioning my work across social media management, Meta Ads, Google Ads, SEO, lead generation, and campaign analytics, paired with direct screenshot captures from Google Ads and Meta Ads.
+        </p>
+        <div class="role-pills">
+          <span class="role-pill">Social Media Manager</span>
+          <span class="role-pill">Meta Ads Specialist</span>
+          <span class="role-pill">Google Ads Specialist</span>
+          <span class="role-pill">SEO Specialist</span>
+          <span class="role-pill">Lead Generation Specialist</span>
+          <span class="role-pill">Campaign Analytics</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#google-ads-pictures" class="btn-primary">View Google Ads Screenshot</a>
+          <a href="#meta-ads-pictures" class="btn-secondary">View Meta Ads Screenshots</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="card-top" style="margin-bottom:0.65rem;">
+          <span class="pill-blue">SuperWheels • Google Ads Capture</span>
+          <span class="badge-screenshot">Screenshot Only (No Extra Analytics)</span>
+        </div>
+        <div class="hero-card-thumb">
+          <img src="assets/google-ads-superwheels.png" alt="Google Ads Campaigns screenshot for SuperWheels (hassanraja1267@gmail.com)" onclick="openLightbox('assets/google-ads-superwheels.png', 'Google Ads Campaigns — SuperWheels (hassanraja1267@gmail.com)')" />
+        </div>
+        <p style="font-size:0.84rem; color:#CBD5E1;">
+          Account email noted: <span class="mono">hassanraja1267@gmail.com</span> (SuperWheels). Displayed directly as a screenshot without adding extra analytics widgets.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="band band-white" id="about">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">About</div>
+        <h2>Practical Digital Marketing &amp; Structured Execution</h2>
+        <p>
+          BS in Information Technology (Data Science &amp; Machine Learning) graduate from Quaid-i-Azam University with hands-on work across Meta Ads, Google Ads, social media, SEO, lead generation, and reporting.
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <div class="card-top"><span class="pill-blue">Paid Search &amp; Social</span></div>
+            <h3>Google Ads &amp; Meta Ads</h3>
+            <p>Campaign planning, search and audience targeting, creative and ad set management, and visual screenshot documentation.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-top"><span class="pill-blue">Social &amp; Search</span></div>
+            <h3>Social Media &amp; SEO</h3>
+            <p>Facebook and Instagram channel activity, content formats, keyword tracking, and on-page search improvements.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-top"><span class="pill-blue">Lead Generation</span></div>
+            <h3>Outreach &amp; Reporting</h3>
+            <p>Structured lead capture and clear period reporting grounded in captured screenshots and manual review.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="band" id="services">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Services</div>
+        <h2>Core Digital Marketing Services</h2>
+        <p>Targeted support across paid advertising, social media channels, search visibility, and lead generation.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3>Social Media Manager</h3>
+            <p>Managing Facebook and Instagram presence, boosted posts/reels, audience reach, and content updates.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Meta Ads Specialist</h3>
+            <p>Setting up and monitoring traffic, landing page views, video views, link clicks, and lead campaigns.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Google Ads Specialist</h3>
+            <p>Managing search campaigns, CPC efficiency, clicks, impressions, and date-range campaign reviews.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>SEO Specialist</h3>
+            <p>Tracking rankings, search volume, organic clicks, impressions, and on-page optimization tasks.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Lead Generation Specialist</h3>
+            <p>Aligning ad targeting, landing destinations, and outreach follow-ups to capture inquiries.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Campaign Analytics</h3>
+            <p>Reviewing campaign screenshots, organizing period snapshots, and preparing clear recommendations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio & Case Studies -->
+  <section class="band band-white" id="portfolio">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Portfolio &amp; Case Studies</div>
+        <h2>Featured Work</h2>
+        <p>Select a project below to read its case study overview.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <div class="card-top"><span class="pill-blue">Meta Ads</span></div>
+            <h3>Quaid-i-Azam University</h3>
+            <p style="margin-bottom:1rem;">Meta advertising experience supporting institutional and program outreach.</p>
+          </div>
+          <div><button class="btn-light" onclick="showCaseStudy('qau')">Read Case Study</button></div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top"><span class="pill-blue">Meta Ads &amp; Google Ads</span></div>
+            <h3>SuperWheels</h3>
+            <p style="margin-bottom:1rem;">Google Ads (<span class="mono">hassanraja1267@gmail.com</span>) and Meta Ads (<span class="mono">superwheelsluxurious...</span>) campaigns.</p>
+          </div>
+          <div><button class="btn-light" onclick="showCaseStudy('superwheels')">Read Case Study</button></div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top"><span class="pill-blue">Meta Ads &amp; Outreach</span></div>
+            <h3>Cognitech Global</h3>
+            <p style="margin-bottom:1rem;">Meta advertising paired with structured outreach and digital service promotion.</p>
+          </div>
+          <div><button class="btn-light" onclick="showCaseStudy('cognitech')">Read Case Study</button></div>
+        </div>
+      </div>
+
+      <div class="case-detail-panel" id="caseDetailPanel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;">
+          <div>
+            <span class="pill-blue" id="csBadge">Case Study</span>
+            <h3 id="csTitle" style="font-size:1.2rem; color:var(--navy-900); margin-top:0.35rem;"></h3>
+          </div>
+          <button class="btn-light" onclick="document.getElementById('caseDetailPanel').classList.remove('active')">Close</button>
+        </div>
+        <div class="case-detail-grid">
+          <div class="case-box">
+            <h4>Context</h4>
+            <p id="csContext" style="font-size:0.9rem; color:var(--text-muted);"></p>
+          </div>
+          <div class="case-box">
+            <h4>Approach</h4>
+            <p id="csApproach" style="font-size:0.9rem; color:var(--text-muted);"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Ads Picture Section (No extra analytics added) -->
+  <section class="band" id="google-ads-pictures">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Google Ads Screenshot</div>
+        <h2>SuperWheels — Google Ads Picture</h2>
+        <p>
+          Shown directly as a picture for SuperWheels under account <strong class="mono">hassanraja1267@gmail.com</strong> — no extra analytics widgets or calculated tables added for this Google Ads picture.
+        </p>
+      </div>
+
+      <div class="evidence-card">
+        <div class="evidence-media">
+          <img src="assets/google-ads-superwheels.png" alt="Google Ads screenshot for SuperWheels under hassanraja1267@gmail.com" onclick="openLightbox('assets/google-ads-superwheels.png', 'Google Ads — SuperWheels (hassanraja1267@gmail.com)')" />
+        </div>
+        <div class="evidence-body">
+          <div class="evidence-meta">
+            <strong>Project:</strong> SuperWheels &nbsp;|&nbsp; <strong>Account Email:</strong> <span class="mono">hassanraja1267@gmail.com</span>
+          </div>
+          <div>
+            <button class="btn-light" onclick="openLightbox('assets/google-ads-superwheels.png', 'Google Ads — SuperWheels (hassanraja1267@gmail.com)')">View Full Size</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meta Ads Pictures Section -->
+  <section class="band band-white" id="meta-ads-pictures">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Meta Ads Screenshots</div>
+        <h2>Meta Ads Pictures</h2>
+        <p>
+          Uploaded Meta Ads screenshots displayed responsively across desktop, tablet, and mobile screens. Click any image to inspect full size.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="evidence-card">
+          <div class="evidence-media">
+            <img src="assets/meta-ads-1.jpg" alt="Meta Ads screenshot 1 showing Ads summary and Recent ad activity" onclick="openLightbox('assets/meta-ads-1.jpg', 'Meta Ads Screenshot 1 — Ads Summary & Recent Ad Activity')" />
+          </div>
+          <div class="evidence-body">
+            <div class="evidence-meta">
+              <strong>Meta Ads Capture 1</strong><br />
+              Ads summary &amp; recent ad activity view.
+            </div>
+            <div><button class="btn-light" onclick="openLightbox('assets/meta-ads-1.jpg', 'Meta Ads Screenshot 1 — Ads Summary & Recent Ad Activity')">Inspect Picture</button></div>
+          </div>
+        </div>
+
+        <div class="evidence-card">
+          <div class="evidence-media">
+            <img src="assets/meta-ads-2.jpg" alt="Meta Ads screenshot 2 showing boosted Facebook post link clicks" onclick="openLightbox('assets/meta-ads-2.jpg', 'Meta Ads Screenshot 2 — Boosted Facebook Post Link Clicks')" />
+          </div>
+          <div class="evidence-body">
+            <div class="evidence-meta">
+              <strong>Meta Ads Capture 2</strong><br />
+              Completed boosted Facebook post campaigns.
+            </div>
+            <div><button class="btn-light" onclick="openLightbox('assets/meta-ads-2.jpg', 'Meta Ads Screenshot 2 — Boosted Facebook Post Link Clicks')">Inspect Picture</button></div>
+          </div>
+        </div>
+
+        <div class="evidence-card">
+          <div class="evidence-media">
+            <img src="assets/meta-ads-3.jpg" alt="Meta Ads screenshot 3 showing ad activity list" onclick="openLightbox('assets/meta-ads-3.jpg', 'Meta Ads Screenshot 3 — Ad Activity Overview')" />
+          </div>
+          <div class="evidence-body">
+            <div class="evidence-meta">
+              <strong>Meta Ads Capture 3</strong><br />
+              Campaign history &amp; status cards.
+            </div>
+            <div><button class="btn-light" onclick="openLightbox('assets/meta-ads-3.jpg', 'Meta Ads Screenshot 3 — Ad Activity Overview')">Inspect Picture</button></div>
+          </div>
+        </div>
+
+        <div class="evidence-card">
+          <div class="evidence-media">
+            <img src="assets/meta-ads-4-superwheels.jpg" alt="Meta Ads screenshot 4 showing SuperWheels recent ads" onclick="openLightbox('assets/meta-ads-4-superwheels.jpg', 'Meta Ads Screenshot 4 — SuperWheels Recent Ads')" />
+          </div>
+          <div class="evidence-body">
+            <div class="evidence-meta">
+              <strong>Meta Ads Capture 4 (SuperWheels)</strong><br />
+              Recent ads promoting <span class="mono">superwheelsluxurious...</span> &amp; post activity.
+            </div>
+            <div><button class="btn-light" onclick="openLightbox('assets/meta-ads-4-superwheels.jpg', 'Meta Ads Screenshot 4 — SuperWheels Recent Ads')">Inspect Picture</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="band" id="certifications">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Certifications</div>
+        <h2>Verified Credentials</h2>
+        <p>Relevant technical and analytical training supporting campaign execution.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div>
+            <span class="pill-blue">2026</span>
+            <h3 style="margin-top:0.5rem;">Generative AI Professional</h3>
+            <p>Aspire Pakistan &amp; PakAngels</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="pill-blue">2026</span>
+            <h3 style="margin-top:0.5rem;">Google Cybersecurity Fundamentals</h3>
+            <p>Google</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="pill-blue">2026</span>
+            <h3 style="margin-top:0.5rem;">Relational Database Design</h3>
+            <p>University of Colorado Boulder</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="pill-blue">Aug 2026</span>
+            <h3 style="margin-top:0.5rem;">Cisco CCNA Associate Training</h3>
+            <p>HEC Smart Classroom Training</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="band band-white" id="contact">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Contact</div>
+        <h2>Get in Touch</h2>
+        <p>Connect with Muhammad Hassan Shahzad for Meta Ads, Google Ads, SEO, social media, and lead generation work.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3>Profile Summary</h3>
+            <p style="margin-top:0.5rem;"><strong>Name:</strong> Muhammad Hassan Shahzad</p>
+            <p><strong>Location:</strong> Islamabad / Rawalpindi, Pakistan</p>
+            <p><strong>Google Ads Account Reference:</strong> <span class="mono">hassanraja1267@gmail.com</span> (SuperWheels)</p>
+          </div>
+        </div>
+        <form class="card" id="contactForm" onsubmit="handleContact(event)">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="cName">Full Name *</label>
+              <input id="cName" type="text" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="cEmail">Email *</label>
+              <input id="cEmail" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="field full">
+              <label for="cMessage">Message *</label>
+              <textarea id="cMessage" rows="3" required minlength="5" placeholder="How can we collaborate?"></textarea>
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn-primary">Send Message</button>
+              <div id="cStatus" style="margin-top:0.5rem; font-size:0.85rem; font-weight:600; color:#0F766E;"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Muhammad Hassan Shahzad</strong><br />
+        Responsive Static HTML Portfolio with Google Ads &amp; Meta Ads Pictures
+      </div>
+      <div>
+        SuperWheels Google Ads Reference: <span class="mono">hassanraja1267@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightboxModal" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <strong id="lightboxCaption" style="color:var(--navy-900); font-size:0.95rem;"></strong>
+        <button class="btn-light" onclick="closeLightbox()">Close</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="Expanded ad screenshot" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CASES = {
+      qau: {
+        badge: "Quaid-i-Azam University • Meta Ads",
+        title: "Quaid-i-Azam University — Meta Advertising Experience",
+        context: "Academic communications and outreach initiatives across structured audience segments.",
+        approach: "Organized Meta ad sets by audience relevance and creative format for clear campaign review."
+      },
+      superwheels: {
+        badge: "SuperWheels • Google Ads & Meta Ads",
+        title: "SuperWheels — Google Ads & Meta Ads",
+        context: "Google Ads under hassanraja1267@gmail.com alongside Meta Ads campaign captures.",
+        approach: "Displayed the Google Ads picture directly as requested without extra analytics, paired with Meta Ads screenshots."
+      },
+      cognitech: {
+        badge: "Cognitech Global • Meta Ads & Outreach",
+        title: "Cognitech Global — Meta Ads & Outreach",
+        context: "Digital services positioning supported by targeted Meta advertising and outreach follow-up.",
+        approach: "Aligned campaign messaging with clear service deliverables and direct lead outreach."
+      }
+    };
+
+    function showCaseStudy(key) {
+      const item = CASES[key];
+      if (!item) return;
+      document.getElementById("csBadge").textContent = item.badge;
+      document.getElementById("csTitle").textContent = item.title;
+      document.getElementById("csContext").textContent = item.context;
+      document.getElementById("csApproach").textContent = item.approach;
+      const panel = document.getElementById("caseDetailPanel");
+      panel.classList.add("active");
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption;
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.remove("open");
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      document.getElementById("cStatus").textContent = `Message noted for ${name}. Open this file on a server with a form endpoint to persist inquiries.`;
+      document.getElementById("contactForm").reset();
+    }
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    mainNav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>
